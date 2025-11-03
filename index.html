@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ethernal Launcher</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+    body {
+      background: linear-gradient(135deg, #1a001f, #3a0040);
+      color: white;
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+    .fade {
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+    .show {
+      opacity: 1;
+    }
+    #title {
+      font-size: 3em;
+      letter-spacing: 2px;
+      font-weight: 700;
+      color: #ff4a4a;
+      text-shadow: 0 0 15px #ff4a4a;
+      margin-bottom: 30px;
+      animation: fadeIn 2s ease forwards;
+    }
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: scale(0.8); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .eventos {
+      display: flex;
+      gap: 30px;
+      justify-content: center;
+      margin-top: 20px;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+    .evento {
+      background: rgba(255,255,255,0.05);
+      border-radius: 20px;
+      padding: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+      width: 150px;
+      text-align: center;
+    }
+    .evento:hover {
+      background: rgba(255,255,255,0.15);
+      transform: scale(1.05);
+    }
+    .evento img {
+      width: 100%;
+      border-radius: 12px;
+    }
+    .evento h3 {
+      margin-top: 10px;
+      font-size: 1.1em;
+    }
+    #contenedor {
+      text-align: center;
+      transition: opacity 1s ease;
+    }
+    .btn-play {
+      background: linear-gradient(90deg, #ff4a4a, #ff8800);
+      border: none;
+      padding: 15px 40px;
+      font-size: 1.2em;
+      color: white;
+      border-radius: 12px;
+      margin-top: 40px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .btn-play:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 20px #ff4a4a;
+    }
+    #barra {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 6px;
+      width: 0%;
+      background: linear-gradient(90deg, #ff4a4a, #ff8800);
+      transition: width 2s ease;
+    }
+  </style>
+</head>
+<body>
+  <div id="contenedor">
+    <h1 id="title">ETHERNAL LAUNCHER</h1>
+    <div class="eventos" id="eventos">
+      <div class="evento" onclick="seleccionarEvento('hardcore')">
+        <img src="https://i.imgur.com/ihTbYxI.png" alt="Pesadilla Hardcore">
+        <h3>Pesadilla Hardcore</h3>
+      </div>
+      <div class="evento" onclick="seleccionarEvento('build')">
+        <img src="https://i.imgur.com/6qjEwoD.jpeg" alt="Build Ethernal Battle">
+        <h3>Build Ethernal Battle</h3>
+      </div>
+    </div>
+    <button class="btn-play fade" id="btnPlay" onclick="entrarServidor()">JUGAR</button>
+  </div>
+
+  <div id="barra"></div>
+
+  <script>
+    const barra = document.getElementById('barra');
+    const title = document.getElementById('title');
+    const eventos = document.getElementById('eventos');
+    const btnPlay = document.getElementById('btnPlay');
+    const contenedor = document.getElementById('contenedor');
+
+    // Simula carga inicial con barra animada
+    window.onload = () => {
+      setTimeout(() => barra.style.width = '100%', 200);
+      setTimeout(() => {
+        barra.style.opacity = '0';
+        eventos.style.opacity = '1';
+      }, 2500);
+    };
+
+    function seleccionarEvento(nombre) {
+      title.classList.add('fade');
+      eventos.classList.add('fade');
+      setTimeout(() => {
+        contenedor.innerHTML = `
+          <h1 id="title" style="font-size:2.5em;">${nombre === 'hardcore' ? '❤️ PESADILLA HARDCORE' : '🧱 BUILD ETHERNAL BATTLE'}</h1>
+          <button class="btn-play" onclick="entrarServidor()">JUGAR</button>
+        `;
+      }, 1000);
+    }
+
+    function entrarServidor() {
+      const servidor = "minecraft://?addExternalServer=Ethernal%20Server|na81.aternos.me:60240";
+      window.location.href = servidor;
+    }
+  </script>
+</body>
+</html>
